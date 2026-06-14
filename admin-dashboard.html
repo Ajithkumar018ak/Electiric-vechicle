@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+        <i class="fa fa-bars"></i>
+    </div>
+
+    <!-- LOGO (GO TO DASHBOARD) -->
+    <img src="./assesst/logo.webp" alt="Logo" onclick="goDashboard()">
+
+    <!-- RIGHT SIDE -->
+    <div class="nav-right">
+
+        <!-- BACK TO HOME -->
+        <a href="index.html" class="home-btn"> Home</a>
+
+        <!-- PROFILE -->
+        <div class="profile-box"
+        onclick="window.location.href='admin.html'">
+            <img src="https://img.icons8.com/color/48/user-male-circle--v1.png">
+            <span>Admin</span>
+        </div>
+    </div>
+</nav>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2>Admin Panel</h2>
+
+    <a onclick="showSection('dashboard')" class="active">
+        <i class="fa fa-chart-line"></i>
+        Dashboard
+    </a>
+
+    <a onclick="showSection('vehicles')">
+        <i class="fa fa-car"></i>
+        Manage Vehicles
+    </a>
+
+    <a onclick="showSection('users')">
+        <i class="fa fa-users"></i>
+        Manage Users
+    </a>
+
+    <a onclick="showSection('bookings')">
+        <i class="fa fa-calendar-check"></i>
+        Bookings
+    </a>
+
+    <a onclick="showSection('services')">
+        <i class="fa fa-tools"></i>
+        Services
+    </a>
+
+    <a onclick="showSection('reports')">
+        <i class="fa fa-chart-pie"></i>
+        Reports
+    </a>
+
+    <a onclick="logout()">
+        <i class="fa fa-sign-out-alt"></i>
+        Logout
+    </a>
+
+</div>
+
+<div class="main">
+
+<div id="dashboard" class="section">
+
+<h2>EV Business Overview</h2>
+
+<div class="cards">
+
+<div class="card">
+<i class="fa fa-car"></i>
+<h3>Total Vehicles</h3>
+<p>1,248 Vehicles Listed</p>
+</div>
+
+<div class="card">
+<i class="fa fa-users"></i>
+<h3>Registered Users</h3>
+<p>8,942 Active Users</p>
+</div>
+
+<div class="card">
+<i class="fa fa-calendar-check"></i>
+<h3>Bookings</h3>
+<p>327 Test Drive Requests</p>
+</div>
+
+<div class="card">
+<i class="fa fa-indian-rupee-sign"></i>
+<h3>Total Revenue</h3>
+<p>₹12.8 Crore</p>
+</div>
+
+</div>
+
+</div>
+
+
+
+<div id="vehicles" class="section hidden">
+
+<h2>Manage EV Vehicles</h2>
+
+<div class="grid">
+
+<div class="box">
+<img src="./assesst/admin1 car.webp">
+
+<h3>Tesla Model Y</h3>
+
+<p>Category : Electric SUV</p>
+<p>Range : 533 KM</p>
+<p>Stock : 18 Units</p>
+<p>Status : Available</p>
+
+          <button onclick="window.location.href='Admin.html'">
+    Edit Vehicle
+</button>
+
+</div>
+
+<div class="box">
+
+<img src="./assesst/admin car2.webp">
+
+<h3>BYD Seal</h3>
+
+<p>Category : Electric Sedan</p>
+<p>Range : 570 KM</p>
+<p>Stock : 11 Units</p>
+<p>Status : Available</p>
+         <button onclick="window.location.href='Admin.html'">
+    Edit Vehicle
+</button>
+
+</div>
+
+<div class="box">
+
+<img src="./assesst/admin car3.webp">
+
+<h3>Kia EV6</h3>
+
+<p>Category : Electric Crossover</p>
+<p>Range : 528 KM</p>
+<p>Stock : 7 Units</p>
+<p>Status : Low Stock</p>
+
+         <button onclick="window.location.href='Admin.html'">
+    Edit Vehicle
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div id="users" class="section hidden">
+
+<h2>Customer Management</h2>
+
+<div class="assignment-card">
+
+<img src="./assesst/admin profile.webp">
+
+<div>
+
+<h3>Ajith Kumar</h3>
+
+<p>Email : ajith@gmail.com</p>
+<p>Membership : Premium</p>
+<p>Total Orders : 4</p>
+         <button onclick="window.location.href='Admin.html'">
+    View Profile
+</button>
+
+</div>
+
+</div>
+
+<div class="assignment-card">
+
+<img src="./assesst/admin profile.webp">
+
+<div>
+
+<h3>Rahul Sharma</h3>
+
+<p>Email : rahul@gmail.com</p>
+<p>Membership : Gold</p>
+<p>Total Orders : 2</p>
+
+         <button onclick="window.location.href='Admin.html'">
+    View Profile
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div id="bookings" class="section hidden">
+
+<h2>Test Drive Bookings</h2>
+
+<div class="assignment-card">
+
+<img src="./assesst/Test drive.webp">
+
+<div>
+
+<h3>Tesla Model Y</h3>
+
+<p>Customer : Ajith Kumar</p>
+<p>Date : 22 June 2026</p>
+<p>Location : Chennai EV Experience Center</p>
+
+<span class="pending">
+Pending Approval
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="services" class="section hidden">
+
+<h2>Vehicle Service Requests</h2>
+
+<div class="assignment-card">
+
+<img src="./assesst/ad.webp">
+
+<div>
+
+<h3>Battery Performance Inspection</h3>
+
+<p>Vehicle : Hyundai Ioniq 5</p>
+<p>Customer : Praveen Kumar</p>
+<p>Requested Date : 20 June 2026</p>
+
+<span class="pending">
+In Progress
+</span>
+
+</div>
+
+</div>
+
+<div class="assignment-card">
+
+<img src="./assesst/as.webp">
+
+<div>
+
+<h3>Software Update Installation</h3>
+
+<p>Vehicle : BYD Seal</p>
+<p>Customer : Karthik</p>
+<p>Requested Date : 19 June 2026</p>
+
+<span class="completed">
+Completed
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div id="reports" class="section hidden">
+
+<h2>Business Analytics & Reports</h2>
+
+<div class="cards">
+
+<div class="card">
+<i class="fa fa-chart-line"></i>
+<h3>Monthly Growth</h3>
+<p>+24.8%</p>
+</div>
+
+<div class="card">
+<i class="fa fa-bolt"></i>
+<h3>EV Sales</h3>
+<p>482 Vehicles Sold</p>
+</div>
+
+<div class="card">
+<i class="fa fa-users"></i>
+<h3>New Customers</h3>
+<p>1,248 Joined</p>
+</div>
+
+<div class="card">
+<i class="fa fa-star"></i>
+<h3>Customer Rating</h3>
+<p>4.9 / 5.0</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>

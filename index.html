@@ -14,6 +14,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 <link rel="stylesheet"
 href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
 
 
 
@@ -58,6 +60,9 @@ href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
         <a href="charging.html">Charging</a>
         <a href="services.html">Services</a>
         <a href="contact.html">Contact</a>
+
+               <!-- LOGIN BUTTON (FIXED) -->
+        <a href="#" class="login-btn" onclick="openAuth()">Login</a>
 
     </nav>
 
@@ -631,6 +636,66 @@ href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     </div>
 
 </footer>
+
+<!-- LOGIN MODAL -->
+<div class="auth-modal" id="loginModal">
+
+  <div class="auth-box">
+
+    <span class="close" onclick="closeAuth()">&times;</span>
+
+    <h2>Login</h2>
+
+    <!-- LOGIN -->
+    <div id="loginBox">
+
+      <select id="loginRole">
+        <option value="user">User</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <input type="email" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPassword" placeholder="Password">
+
+      <button onclick="loginUser()">Login</button>
+
+      <p onclick="showSignup()">Create Account</p>
+      <p onclick="showForgot()">Forgot Password?</p>
+
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signupBox" style="display:none;">
+
+      <input type="text" id="signupName" placeholder="Full Name">
+      <input type="email" id="signupEmail" placeholder="Email">
+      <input type="password" id="signupPassword" placeholder="Password">
+
+      <select id="signupRole">
+        <option value="user">User</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <button onclick="signupUser()">Sign Up</button>
+
+      <p onclick="showLogin()">Back to Login</p>
+
+    </div>
+
+    <!-- FORGOT -->
+    <div id="forgotBox" style="display:none;">
+
+      <input type="email" id="forgotEmail" placeholder="Enter Email">
+
+      <button onclick="forgotPassword()">Reset Password</button>
+
+      <p onclick="showLogin()">Back to Login</p>
+
+    </div>
+
+  </div>
+
+</div>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="main.js"></script>
 

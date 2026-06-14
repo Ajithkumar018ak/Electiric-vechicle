@@ -335,4 +335,212 @@ const swiper = new Swiper(".mySwiper", {
     }
 });
 
+// OPEN MODAL
+function openAuth() {
+    document.getElementById("loginModal").style.display = "flex";
+}
 
+// CLOSE MODAL
+function closeAuth() {
+    document.getElementById("loginModal").style.display = "none";
+}
+
+// SHOW LOGIN
+function showLogin() {
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("signupBox").style.display = "none";
+    document.getElementById("forgotBox").style.display = "none";
+}
+
+// SHOW SIGNUP
+function showSignup() {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("signupBox").style.display = "block";
+    document.getElementById("forgotBox").style.display = "none";
+}
+
+// SHOW FORGOT PASSWORD
+function showForgot() {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("signupBox").style.display = "none";
+    document.getElementById("forgotBox").style.display = "block";
+}
+
+// SIGNUP (DEMO)
+function signupUser() {
+    alert("Signup Demo Mode");
+    showLogin();
+}
+
+// LOGIN
+function loginUser() {
+
+    let role = document.getElementById("loginRole").value;
+
+    if (role === "user") {
+        window.location.href = "user-dashboard.html";
+    } else if (role === "admin") {
+        window.location.href = "admin-dashboard.html";
+    }
+}
+
+// FORGOT PASSWORD (DEMO)
+function forgotPassword() {
+  
+    showLogin();
+}
+
+// CLOSE MODAL WHEN CLICKING OUTSIDE
+window.onclick = function (event) {
+
+    let modal = document.getElementById("loginModal");
+
+    if (event.target === modal) {
+        closeAuth();
+    }
+
+};
+
+
+function showSection(sectionId) {
+
+    // எல்லா sections-யும் hide பண்ணு
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.add('hidden');
+    });
+
+    // Click பண்ணிய section மட்டும் show பண்ணு
+    document.getElementById(sectionId).classList.remove('hidden');
+
+    // Active menu highlight
+    document.querySelectorAll('.sidebar a').forEach(link => {
+        link.classList.remove('active');
+    });
+
+    event.currentTarget.classList.add('active');
+}
+
+
+function goDashboard() {
+
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.add('hidden');
+    });
+
+    document.getElementById('home').classList.remove('hidden');
+
+    document.querySelectorAll('.sidebar a').forEach(link => {
+        link.classList.remove('active');
+    });
+
+    document.querySelector('.sidebar a').classList.add('active');
+}
+
+
+function logout() {
+    window.location.href = "index.html";
+}
+
+function toggleMenu() {
+    document.querySelector(".sidebar").classList.toggle("show");
+}
+
+
+function showSection(sectionId) {
+
+    // Hide all sections
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.add('hidden');
+    });
+
+    // Show selected section
+    document.getElementById(sectionId).classList.remove('hidden');
+
+    // Mobile sidebar auto close
+    document.querySelector('.sidebar').classList.remove('show');
+
+    const overlay = document.querySelector('.overlay');
+    if (overlay) {
+        overlay.classList.remove('show');
+    }
+}
+
+
+
+Admin //
+
+
+// SHOW SECTION
+
+function showSection(sectionId) {
+
+    // Hide all sections
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    // Show selected section
+    document.getElementById(sectionId).classList.remove("hidden");
+
+    // Active sidebar menu
+    document.querySelectorAll(".sidebar a").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    event.currentTarget.classList.add("active");
+
+    // Mobile sidebar close
+    const sidebar = document.querySelector(".sidebar");
+    sidebar.classList.remove("show");
+
+    const overlay = document.querySelector(".overlay");
+    if (overlay) {
+        overlay.classList.remove("show");
+    }
+}
+
+
+// DASHBOARD
+
+function goDashboard() {
+
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    document.querySelectorAll(".sidebar a").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    document.querySelector(".sidebar a").classList.add("active");
+
+    document.querySelector(".sidebar").classList.remove("show");
+
+    const overlay = document.querySelector(".overlay");
+    if (overlay) {
+        overlay.classList.remove("show");
+    }
+}
+
+
+// MOBILE MENU
+
+function toggleMenu() {
+
+    document.querySelector(".sidebar").classList.toggle("show");
+
+    const overlay = document.querySelector(".overlay");
+
+    if (overlay) {
+        overlay.classList.toggle("show");
+    }
+}
+
+
+// LOGOUT
+
+function logout() {
+    window.location.href = "index.html";
+}

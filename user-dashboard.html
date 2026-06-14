@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+
+<link rel="stylesheet" href="user.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+        <i class="fa fa-bars"></i>
+    </div>
+
+    <!-- LOGO (GO TO DASHBOARD) -->
+    <img src="./assesst/logo.webp" alt="Logo" onclick="goDashboard()">
+
+    <!-- RIGHT SIDE -->
+    <div class="nav-right">
+
+        <!-- BACK TO HOME -->
+        <a href="index.html" class="home-btn"> Home</a>
+
+        <!-- PROFILE -->
+        <div class="profile-box"
+        onclick="window.location.href='user.html'">
+            <img src="https://img.icons8.com/color/48/user-male-circle--v1.png">
+            <span>User</span>
+        </div>
+    </div>
+
+    
+
+</nav>
+
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2>EV User Panel</h2>
+
+    <a onclick="showSection('home')" class="active">
+        <i class="fa fa-home"></i> Dashboard
+    </a>
+
+    <a onclick="showSection('profile')">
+        <i class="fa fa-user"></i> My Profile
+    </a>
+
+    <a onclick="showSection('vehicles')">
+        <i class="fa fa-car"></i> My Vehicles
+    </a>
+
+    <a onclick="showSection('testdrive')">
+        <i class="fa fa-road"></i> Test Drive Booking
+    </a>
+
+    <a onclick="showSection('service')">
+        <i class="fa fa-tools"></i> Service Requests
+    </a>
+
+    <a onclick="showSection('wishlist')">
+        <i class="fa fa-heart"></i> Wishlist
+    </a>
+
+    <a onclick="logout()">
+        <i class="fa fa-sign-out-alt"></i> Logout
+    </a>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h1>Welcome EV User</h1>
+    <p>Drive Smart • Charge Smart </p>
+
+    <!-- DASHBOARD -->
+    <div id="home" class="section">
+
+        <div class="cards">
+
+            <div class="card">
+                <i class="fa fa-car"></i>
+                <h3>My Vehicles</h3>
+                <p>2 Registered EVs</p>
+            </div>
+
+            <div class="card">
+                <i class="fa fa-road"></i>
+                <h3>Test Drives</h3>
+                <p>1 Upcoming Booking</p>
+            </div>
+
+            <div class="card">
+                <i class="fa fa-tools"></i>
+                <h3>Services</h3>
+                <p>2 Active Requests</p>
+            </div>
+
+            <div class="card">
+                <i class="fa fa-heart"></i>
+                <h3>Wishlist</h3>
+                <p>5 Saved Vehicles</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PROFILE -->
+    <div id="profile" class="section hidden">
+
+        <h2>My Profile</h2>
+
+        <div class="profile-card">
+
+            <img src="./assesst/user profile.webp">
+
+            <h3>Ajith Kumar</h3>
+
+            <p>Email : ajith@gmail.com</p>
+            <p>Phone : +91 9876543210</p>
+            <p>Location : Chennai</p>
+
+          <button onclick="window.location.href='user.html'">
+    Edit Profile
+</button>
+
+        </div>
+
+    </div>
+
+    <!-- VEHICLES -->
+    <div id="vehicles" class="section hidden">
+
+        <h2>My Vehicles</h2>
+
+        <div class="grid">
+
+            <div class="box">
+
+                <img src="./assesst/vechicle1.webp">
+
+                <h3>Tesla Model 3</h3>
+
+                <p>Battery : 85%</p>
+                <p>Range : 420 KM</p>
+
+                <button onclick="window.location.href='user.html'">
+    View Details
+</button>
+
+            </div>
+
+            <div class="box">
+
+                <img src="./assesst/vechicle2.webp">
+
+                <h3>Hyundai Ioniq 5</h3>
+
+                <p>Battery : 78%</p>
+                <p>Range : 390 KM</p>
+
+                <button onclick="window.location.href='user.html'">
+    View Details
+</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TEST DRIVE -->
+    <div id="testdrive" class="section hidden">
+
+        <h2>Test Drive Booking</h2>
+
+        <div class="live-card">
+
+            <img src="./assesst/Test drive.webp">
+
+            <h3>BYD Seal</h3>
+
+            <p>Date : 20 June 2026</p>
+            <p>Time : 11:00 AM</p>
+            <p>Location : Chennai EV Center</p>
+
+            <button onclick="window.location.href='user.html'">
+    View Booking
+</button>
+
+        </div>
+
+    </div>
+
+    <!-- SERVICE -->
+    <div id="service" class="section hidden">
+
+        <h2>Service Requests</h2>
+
+        <div class="assignment-card">
+
+            <img src="./assesst/b.webp">
+
+            <div>
+
+                <h3>Battery Inspection</h3>
+
+                <p>Service Date : 18 June 2026</p>
+
+                <span class="pending">
+                    In Progress
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- WISHLIST -->
+    <div id="wishlist" class="section hidden">
+
+        <h2>Wishlist</h2>
+
+        <div class="grid">
+
+            <div class="box">
+
+                <img src="./assesst/w1.webp">
+
+                <h3>Kia EV6</h3>
+
+                <p>Range : 528 KM</p>
+
+               <button onclick="window.location.href='user.html'">
+    View Vehicle
+</button>
+
+            </div>
+
+            <div class="box">
+
+                <img src="./assesst/w2.webp">
+
+                <h3>Volvo EX30</h3>
+
+                <p>Range : 480 KM</p>
+
+                <button onclick="window.location.href='user.html'">
+    View Vehicle
+</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>
