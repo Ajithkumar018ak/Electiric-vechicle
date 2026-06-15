@@ -544,3 +544,5 @@ function toggleMenu() {
 function logout() {
     window.location.href = "index.html";
 }
+
+
